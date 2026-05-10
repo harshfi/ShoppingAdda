@@ -16,7 +16,7 @@
      <button class="btn btn-secondary" >Add To Cart</button>
      <a class="btn btn-warning" href="/products/<%=product._id%>/edit"> Edit</a>
 
-     <form action="/products/<%=product._id%>/delete?_method=DELETE"    method="POST">
+     <form action="/products/<%=product._id%>/delete?_method=DELETE"    method="POST" class="delete-form">
      <button type="submit" class="btn btn-danger"> Delete</button>
      </form>
     <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
@@ -76,7 +76,7 @@
   </ul>
   <!-- products/:pid/reviews/delete/:rid -->
    <!-- /products/show/products/69fc196f53e66b462d31a292/reviews/delete/69fed913c302588ef47beb4c -->
-  <form action="/products/<%=product._id%>/reviews/delete/<%=review._id%>?_method=DELETE" method="POST">
+  <form action="/products/<%=product._id%>/reviews/delete/<%=review._id%>?_method=DELETE" method="POST" >
     <button class="btn-danger btn">Delete</button>
   </form>
 </div>

@@ -32,12 +32,3 @@ router.delete('/products/:pid/reviews/delete/:rid', async(req,res)=>{
 
 
 module.exports=router;
-
-
-
-
-
-
-
-
-
