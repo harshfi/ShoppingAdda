@@ -7,6 +7,8 @@ const ProductRoutes=require('./routes/productRoutes')
 const ReviewRoutes=require('./routes/reviewRoutes')
 const path=require('path')
 const methodOverride = require('method-override')
+const session = require('express-session')
+const flash = require('connect-flash')
 
 
 mongoose.connect('mongodb://localhost/ShoppingCart')
@@ -23,6 +25,19 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname,'public')))
 app.use(express.urlencoded({extended:true}))
 app.use(methodOverride('_method'))
+
+app.use(session({
+    secret: 'shoppingadda-secret-key',
+    resave: false,
+    saveUninitialized: true
+}))
+app.use(flash())
+
+app.use((req, res, next) => {
+    res.locals.success = req.flash('success')
+    res.locals.error = req.flash('error')
+    next()
+})
 
 app.use(ProductRoutes)
 app.use(ReviewRoutes)
