@@ -2,10 +2,11 @@ const express=require('express')
 const router=express.Router();
 const Product=require('../models/product')
 const Review=require('../models/reviews')
+const { validateReview } = require('../middleware/validation')
 
 
 
-router.post('/products/:id/reviews',async (req,res)=>{
+router.post('/products/:id/reviews', validateReview, async (req,res)=>{
     const {id}= req.params;
     const {rating,comment}=req.body;
     const product=await Product.findById(id);
@@ -32,12 +33,3 @@ router.delete('/products/:pid/reviews/delete/:rid', async(req,res)=>{
 
 
 module.exports=router;
-
-
-
-
-
-
-
-
-

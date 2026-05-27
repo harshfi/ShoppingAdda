@@ -1,6 +1,7 @@
 const express=require('express');
 const router=express.Router();
 const Product=require('../models/product');
+const { validateProduct } = require('../middleware/validation');
 
 router.get('/products',async (req,res)=>{
     const products=await Product.find({});
@@ -26,7 +27,7 @@ router.get('/products/new', (req,res)=>{
     res.render('products/new.ejs')
 })
 
-router.post('/products/create', async (req,res)=>{
+router.post('/products/create', validateProduct, async (req,res)=>{
 
     try{
           const {name,price,img,desc}=req.body;
@@ -50,7 +51,7 @@ router.get('/products/:id/edit', async(req,res)=>{
     res.render('products/edit.ejs',{product})
 })
 
-router.post('/products/:id/edit', async(req,res)=>{
+router.post('/products/:id/edit', validateProduct, async(req,res)=>{
     const {id}= req.params;
     const {name,price,img,desc}=req.body;
     const product= await Product.findOneAndUpdate({_id:id},{name,price,img,desc});
