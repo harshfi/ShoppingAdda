@@ -5,6 +5,7 @@ const mongoose=require('mongoose');
 const seed=require('./seed');
 const ProductRoutes=require('./routes/productRoutes')
 const ReviewRoutes=require('./routes/reviewRoutes')
+const { errorHandler } = require('./middleware/errorHandler')
 const path=require('path')
 const methodOverride = require('method-override')
 
@@ -27,11 +28,11 @@ app.use(methodOverride('_method'))
 app.use(ProductRoutes)
 app.use(ReviewRoutes)
 
-
-
 app.get('/',(req,res)=>{
     res.redirect('/products')
 })
+
+app.use(errorHandler)
 
 
 
